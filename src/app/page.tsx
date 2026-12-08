@@ -1,6 +1,7 @@
 import {
   ArrowUpRight,
   Boxes,
+  BriefcaseBusiness,
   GitBranch,
   Palette,
   ServerCog,
@@ -149,11 +150,16 @@ export default function Home() {
               <div className="contact-actions">
                 <p>
                   For project discussions, collaboration, or opportunities, email
-                  me or find me on GitHub.
+                  me, connect on LinkedIn, or find me on GitHub.
                 </p>
                 <div className="contact-button-row">
                   <a className="button button-primary" href="mailto:nacionjohnrain2024work@gmail.com">
                     Email me
+                    <ArrowUpRight className="size-4" />
+                  </a>
+                  <a className="button button-secondary" href="https://www.linkedin.com/in/amedesu" target="_blank" rel="noreferrer">
+                    <BriefcaseBusiness className="size-4" />
+                    LinkedIn
                     <ArrowUpRight className="size-4" />
                   </a>
                   <a className="button button-secondary" href="https://github.com/nacionWork" target="_blank" rel="noreferrer">
