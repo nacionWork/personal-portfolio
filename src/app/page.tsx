@@ -22,7 +22,7 @@ export default function Home() {
     <>
       <HomeIntro />
       <Navbar />
-      <main>
+      <main className="home-page-main">
         <div className="container-shell">
           <Hero />
 

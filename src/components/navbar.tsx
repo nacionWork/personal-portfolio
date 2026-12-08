@@ -81,27 +81,34 @@ export function Navbar() {
             aria-expanded={open}
             onClick={() => setOpen((value) => !value)}
           >
-            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+            <span
+              className={`mobile-menu-icon ${open ? "mobile-menu-icon-open" : ""}`}
+              aria-hidden="true"
+            >
+              {open ? <X className="size-5" /> : <Menu className="size-5" />}
+            </span>
           </button>
         </div>
       </nav>
 
-      {open && (
-        <div className="mobile-nav-menu">
-          <div className="flex flex-col">
-            {links.map(({ label, href }) => (
-              <Link
-                key={href}
-                href={href}
-                className="rounded-lg px-3 py-3 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
-                onClick={() => setOpen(false)}
-              >
-                {label}
-              </Link>
-            ))}
-          </div>
+      <div
+        className={`mobile-nav-menu ${open ? "mobile-nav-menu-open" : ""}`}
+        aria-hidden={!open}
+      >
+        <div className="flex flex-col">
+          {links.map(({ label, href }) => (
+            <Link
+              key={href}
+              href={href}
+              className="rounded-lg px-3 py-3 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+              onClick={() => setOpen(false)}
+              tabIndex={open ? 0 : -1}
+            >
+              {label}
+            </Link>
+          ))}
         </div>
-      )}
+      </div>
     </header>
   );
 }

@@ -53,6 +53,53 @@ export function HomeExperienceProvider({ children }: { children: ReactNode }) {
     return () => window.clearTimeout(timeout);
   }, [pathname, phase]);
 
+  useEffect(() => {
+    if (pathname !== "/" || phase !== "home") return;
+
+    let touchStartY: number | null = null;
+    const isMenuOpen = () =>
+      document.querySelector(".mobile-nav-menu-open") !== null;
+    const returnToStart = () => {
+      setExperience((current) =>
+        current.pathname === pathname && current.phase === "home"
+          ? { ...current, phase: "kanji" }
+          : current,
+      );
+    };
+    const handleWheel = (event: WheelEvent) => {
+      if (event.deltaY < 0 && window.scrollY <= 0 && !isMenuOpen()) {
+        event.preventDefault();
+        returnToStart();
+      }
+    };
+    const handleTouchStart = (event: TouchEvent) => {
+      touchStartY = event.touches[0]?.clientY ?? null;
+    };
+    const handleTouchEnd = (event: TouchEvent) => {
+      const touchEndY = event.changedTouches[0]?.clientY;
+      if (
+        touchStartY !== null &&
+        touchEndY !== undefined &&
+        touchEndY - touchStartY > 40 &&
+        window.scrollY <= 0 &&
+        !isMenuOpen()
+      ) {
+        returnToStart();
+      }
+      touchStartY = null;
+    };
+
+    window.addEventListener("wheel", handleWheel, { passive: false });
+    window.addEventListener("touchstart", handleTouchStart, { passive: true });
+    window.addEventListener("touchend", handleTouchEnd, { passive: true });
+
+    return () => {
+      window.removeEventListener("wheel", handleWheel);
+      window.removeEventListener("touchstart", handleTouchStart);
+      window.removeEventListener("touchend", handleTouchEnd);
+    };
+  }, [pathname, phase]);
+
   const advance = useCallback(() => {
     setExperience((current) => {
       const currentPhase =
