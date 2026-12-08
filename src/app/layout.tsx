@@ -14,11 +14,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "nacionWork | Aspiring Software Engineer",
+  title: "John Rain Nacion | Aspiring Software Engineer",
   description:
-    "Personal developer portfolio featuring Atten-Hut!, FixRoute, and ExpiryWatch.",
+    "John Rain Nacion is an aspiring Software Engineer building practical web applications.",
   openGraph: {
-    title: "nacionWork | Aspiring Software Engineer",
+    title: "John Rain Nacion | Aspiring Software Engineer",
     description:
       "Practical web applications, thoughtful interfaces, and maintainable software.",
     type: "website",

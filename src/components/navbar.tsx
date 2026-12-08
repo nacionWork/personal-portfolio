@@ -2,24 +2,29 @@
 
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ThemeToggle } from "./theme-toggle";
 
 const links = [
-  ["Home", "#home"],
-  ["Projects", "#projects"],
-  ["About", "#about"],
-  ["Tech Stack", "#tech"],
-  ["Contact", "#contact"],
+  { label: "Home", href: "/#home", sectionId: "home" },
+  { label: "Projects", href: "/#projects", sectionId: "projects" },
+  { label: "About", href: "/about", sectionId: "about" },
+  { label: "Tech Stack", href: "/#tech", sectionId: "tech" },
+  { label: "Contact", href: "/#contact", sectionId: "contact" },
 ] as const;
 
 export function Navbar() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("home");
 
   useEffect(() => {
     const sections = links
-      .map(([, href]) => document.querySelector(href))
-      .filter((section): section is Element => Boolean(section));
+      .map((link) => document.getElementById(link.sectionId))
+      .filter((section): section is HTMLElement => section !== null);
+
+    if (sections.length === 0) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -34,27 +39,29 @@ export function Navbar() {
 
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, []);
+  }, [pathname]);
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/80 bg-background/85 backdrop-blur-xl">
       <nav className="container-shell flex h-16 items-center justify-between" aria-label="Primary navigation">
-        <a href="#home" className="wordmark" onClick={() => setOpen(false)}>
-          <span className="wordmark-mark">n</span>
-          <span>nacionWork</span>
-        </a>
+        <Link href="/#home" className="wordmark" onClick={() => setOpen(false)}>
+          <span className="wordmark-mark">J</span>
+          <span>John Rain Nacion</span>
+        </Link>
 
         <div className="hidden items-center gap-1 md:flex">
-          {links.map(([label, href]) => {
-            const id = href.slice(1);
+          {links.map(({ label, href, sectionId }) => {
+            const isActive =
+              (pathname === "/about" && href === "/about") ||
+              (pathname === "/" && sectionId === active);
             return (
-              <a
+              <Link
                 key={href}
                 href={href}
-                className={`nav-link ${active === id ? "nav-link-active" : ""}`}
+                className={`nav-link ${isActive ? "nav-link-active" : ""}`}
               >
                 {label}
-              </a>
+              </Link>
             );
           })}
           <ThemeToggle />
@@ -77,15 +84,15 @@ export function Navbar() {
       {open && (
         <div className="border-t border-border bg-background px-5 py-4 md:hidden">
           <div className="mx-auto flex max-w-6xl flex-col">
-            {links.map(([label, href]) => (
-              <a
+            {links.map(({ label, href }) => (
+              <Link
                 key={href}
                 href={href}
                 className="rounded-lg px-3 py-3 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
                 onClick={() => setOpen(false)}
               >
                 {label}
-              </a>
+              </Link>
             ))}
           </div>
         </div>

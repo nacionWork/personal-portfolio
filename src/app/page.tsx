@@ -12,6 +12,8 @@ import { ProjectCard } from "@/components/project-card";
 import { SectionHeading } from "@/components/section-heading";
 import { Footer } from "@/components/footer";
 import { projects } from "@/data/projects";
+import Link from "next/link";
+import { Reveal } from "@/components/reveal";
 
 export default function Home() {
   return (
@@ -21,6 +23,7 @@ export default function Home() {
         <div className="container-shell">
           <Hero />
 
+          <Reveal>
           <section id="projects" className="section scroll-mt-24">
             <SectionHeading
               eyebrow="Featured work"
@@ -28,12 +31,16 @@ export default function Home() {
               description="Three complete applications, from student productivity and mobile repair scheduling to inventory management."
             />
             <div className="project-grid">
-              {projects.map((project) => (
-                <ProjectCard key={project.slug} project={project} />
+              {projects.map((project, index) => (
+                <Reveal key={project.slug} delay={index * 0.08}>
+                  <ProjectCard project={project} />
+                </Reveal>
               ))}
             </div>
           </section>
+          </Reveal>
 
+          <Reveal>
           <section id="about" className="section scroll-mt-24">
             <div className="about-grid">
               <div>
@@ -57,10 +64,16 @@ export default function Home() {
                   <span>Continuous improvement</span>
                   <span>Maintainable code</span>
                 </div>
+                <Link className="text-link about-more-link" href="/about">
+                  More about me
+                  <ArrowUpRight className="size-4" />
+                </Link>
               </div>
             </div>
           </section>
+          </Reveal>
 
+          <Reveal>
           <section id="tech" className="section scroll-mt-24">
             <SectionHeading
               eyebrow="Technical toolkit"
@@ -98,7 +111,9 @@ export default function Home() {
               </article>
             </div>
           </section>
+          </Reveal>
 
+          <Reveal>
           <section className="section workflow-section">
             <SectionHeading
               eyebrow="Development philosophy"
@@ -122,7 +137,9 @@ export default function Home() {
               ))}
             </div>
           </section>
+          </Reveal>
 
+          <Reveal>
           <section id="contact" className="section scroll-mt-24">
             <div className="contact-panel">
               <div>
@@ -131,17 +148,23 @@ export default function Home() {
               </div>
               <div className="contact-actions">
                 <p>
-                  For project discussions, collaboration, or opportunities, visit
-                  my GitHub profile.
+                  For project discussions, collaboration, or opportunities, email
+                  me or find me on GitHub.
                 </p>
-                <a className="button button-primary" href="https://github.com/nacionWork" target="_blank" rel="noreferrer">
-                  <GitBranch className="size-4" />
-                  Visit GitHub
-                  <ArrowUpRight className="size-4" />
-                </a>
+                <div className="contact-button-row">
+                  <a className="button button-primary" href="mailto:nacionjohnrain2024work@gmail.com">
+                    Email me
+                    <ArrowUpRight className="size-4" />
+                  </a>
+                  <a className="button button-secondary" href="https://github.com/nacionWork" target="_blank" rel="noreferrer">
+                    <GitBranch className="size-4" />
+                    GitHub
+                  </a>
+                </div>
               </div>
             </div>
           </section>
+          </Reveal>
         </div>
       </main>
       <Footer />

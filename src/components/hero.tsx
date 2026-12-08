@@ -58,7 +58,7 @@ export function Hero() {
           </div>
           <div className="code-line">
             <span>02</span>
-            <code>&nbsp;&nbsp;identity: <em>&quot;Aspiring Software Engineer&quot;</em>,</code>
+            <code>&nbsp;&nbsp;name: <em>&quot;John Rain Nacion&quot;</em>,</code>
           </div>
           <div className="code-line">
             <span>03</span>
