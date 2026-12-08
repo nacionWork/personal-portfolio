@@ -1,69 +1,150 @@
-import Image from "next/image";
+import {
+  ArrowUpRight,
+  Boxes,
+  GitBranch,
+  Palette,
+  ServerCog,
+  TerminalSquare,
+} from "lucide-react";
+import { Navbar } from "@/components/navbar";
+import { Hero } from "@/components/hero";
+import { ProjectCard } from "@/components/project-card";
+import { SectionHeading } from "@/components/section-heading";
+import { Footer } from "@/components/footer";
+import { projects } from "@/data/projects";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+    <>
+      <Navbar />
+      <main>
+        <div className="container-shell">
+          <Hero />
+
+          <section id="projects" className="section scroll-mt-24">
+            <SectionHeading
+              eyebrow="Featured work"
+              title="Projects built for real problems"
+              description="Three complete applications, from student productivity and mobile repair scheduling to inventory management."
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <div className="project-grid">
+              {projects.map((project) => (
+                <ProjectCard key={project.slug} project={project} />
+              ))}
+            </div>
+          </section>
+
+          <section id="about" className="section scroll-mt-24">
+            <div className="about-grid">
+              <div>
+                <SectionHeading
+                  eyebrow="About me"
+                  title="A builder focused on useful, maintainable software."
+                />
+              </div>
+              <div className="about-copy">
+                <p>
+                  I am an aspiring Software Engineer interested in building practical
+                  web applications that people can understand and use with confidence.
+                </p>
+                <p>
+                  My work is shaped by learning through real projects: translating a
+                  problem into clear interfaces, organizing maintainable code, checking
+                  behavior, and improving the result through testing and iteration.
+                </p>
+                <div className="about-principles">
+                  <span>Practical problem-solving</span>
+                  <span>Continuous improvement</span>
+                  <span>Maintainable code</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="tech" className="section scroll-mt-24">
+            <SectionHeading
+              eyebrow="Technical toolkit"
+              title="Technologies used across my projects"
+            />
+            <div className="skill-grid">
+              <article className="skill-card">
+                <div className="skill-icon"><Palette className="size-5" /></div>
+                <h3>Frontend</h3>
+                <div className="tag-list">
+                  <span>React</span><span>Next.js</span><span>TypeScript</span>
+                  <span>JavaScript</span><span>Tailwind CSS</span><span>HTML</span><span>CSS</span>
+                </div>
+              </article>
+              <article className="skill-card">
+                <div className="skill-icon"><ServerCog className="size-5" /></div>
+                <h3>Backend &amp; Data</h3>
+                <div className="tag-list">
+                  <span>Supabase</span><span>Postgres</span><span>Row Level Security</span><span>Zod</span>
+                </div>
+              </article>
+              <article className="skill-card">
+                <div className="skill-icon"><TerminalSquare className="size-5" /></div>
+                <h3>Tools &amp; Workflow</h3>
+                <div className="tag-list">
+                  <span>Git</span><span>GitHub</span><span>VS Code</span><span>Vercel</span><span>Vitest</span>
+                </div>
+              </article>
+              <article className="skill-card">
+                <div className="skill-icon"><Boxes className="size-5" /></div>
+                <h3>UI Foundations</h3>
+                <div className="tag-list">
+                  <span>shadcn/ui</span><span>Radix</span><span>Lucide</span><span>Responsive Design</span>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section className="section workflow-section">
+            <SectionHeading
+              eyebrow="Development philosophy"
+              title="A clear, iterative approach"
+              description="A practical workflow I use and continue to refine."
+            />
+            <div className="workflow-grid">
+              {[
+                ["01", "Understand", "Clarify the problem and who it serves."],
+                ["02", "Plan", "Break the work into focused, maintainable pieces."],
+                ["03", "Design", "Create clear interfaces and interaction paths."],
+                ["04", "Develop", "Build typed components and reliable application logic."],
+                ["05", "Test", "Check behavior, edge cases, and accessibility basics."],
+                ["06", "Deploy", "Release, review, and continue improving."],
+              ].map(([number, title, text]) => (
+                <article key={number} className="workflow-item">
+                  <span>{number}</span>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section id="contact" className="section scroll-mt-24">
+            <div className="contact-panel">
+              <div>
+                <p className="eyebrow">Contact</p>
+                <h2>Let&apos;s connect and build something useful.</h2>
+              </div>
+              <div className="contact-actions">
+                <p>
+                  For project discussions, collaboration, or opportunities, visit
+                  my GitHub profile.
+                </p>
+                <a className="button button-primary" href="https://github.com/nacionWork" target="_blank" rel="noreferrer">
+                  <GitBranch className="size-4" />
+                  Visit GitHub
+                  <ArrowUpRight className="size-4" />
+                </a>
+              </div>
+            </div>
+          </section>
         </div>
       </main>
-    </div>
+      <Footer />
+    </>
   );
 }
