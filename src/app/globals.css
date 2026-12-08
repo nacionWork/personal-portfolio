@@ -699,6 +699,39 @@ button:focus-visible, a:focus-visible {
 }
 .about-role { margin: 18px 0 0; color: var(--primary); font-size: 15px; font-weight: 750; }
 .about-intro { max-width: 730px; margin: 20px 0 0; color: var(--muted-foreground); font-size: 19px; line-height: 1.75; }
+.about-highlights-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+.about-highlight-card { min-width: 0; }
+.about-highlight-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 17px; }
+.about-highlight-heading .eyebrow { margin: 0; }
+.about-skill-tags { margin-top: 0; }
+.about-point-list,
+.about-goal-list { display: grid; gap: 13px; margin: 0; padding: 0; list-style: none; }
+.about-point-list li { position: relative; padding-left: 16px; color: var(--muted-foreground); font-size: 13px; line-height: 1.7; }
+.about-point-list li::before {
+  position: absolute;
+  top: 0.7em;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary);
+  content: "";
+}
+.about-goal-list li { display: flex; align-items: flex-start; gap: 11px; }
+.about-goal-list li > span {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  font-weight: 800;
+}
+.about-goal-list p { margin: 2px 0 0; color: var(--muted-foreground); font-size: 13px; line-height: 1.7; }
 .about-page-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
 .about-detail-card {
   height: 100%;
@@ -768,6 +801,8 @@ a.contact-item:hover { transform: translateX(3px); border-color: var(--primary);
   .contact-panel { gap: 32px; padding: 32px; }
   .case-grid section { padding: 24px; }
   .about-detail-card { padding: 24px; }
+  .about-highlights-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about-highlight-card:last-child { grid-column: 1 / -1; }
   .project-card:last-child { grid-column: 1 / -1; }
   .project-grid > .reveal-motion:last-child { grid-column: 1 / -1; }
   .skill-grid { grid-template-columns: 1fr 1fr; }
@@ -832,6 +867,8 @@ a.contact-item:hover { transform: translateX(3px); border-color: var(--primary);
   .about-page { padding-top: 34px; padding-bottom: 64px; }
   .about-page-header { padding: 42px 0 35px; }
   .about-intro { font-size: 16px; }
+  .about-highlights-grid { grid-template-columns: 1fr; gap: 12px; margin-bottom: 12px; }
+  .about-highlight-card:last-child { grid-column: auto; }
   .about-page-grid { grid-template-columns: 1fr; gap: 12px; }
   .about-detail-card { border-radius: 14px; padding: 20px; }
   .contact-item { gap: 10px; padding: 10px; }
