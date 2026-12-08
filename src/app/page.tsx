@@ -15,10 +15,12 @@ import { Footer } from "@/components/footer";
 import { projects } from "@/data/projects";
 import Link from "next/link";
 import { Reveal } from "@/components/reveal";
+import { HomeIntro } from "@/components/home-intro";
 
 export default function Home() {
   return (
     <>
+      <HomeIntro />
       <Navbar />
       <main>
         <div className="container-shell">

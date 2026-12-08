@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ThemeToggle } from "./theme-toggle";
+import { useHomeExperience } from "./home-experience";
 
 const links = [
   { label: "Home", href: "/#home", sectionId: "home" },
@@ -18,6 +19,7 @@ export function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("home");
+  const { introActive } = useHomeExperience();
 
   useEffect(() => {
     const sections = links
@@ -42,14 +44,17 @@ export function Navbar() {
   }, [pathname]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/80 bg-background/85 backdrop-blur-xl">
-      <nav className="container-shell flex h-16 items-center justify-between" aria-label="Primary navigation">
+    <header
+      className={`floating-navbar ${introActive ? "floating-navbar-hidden" : ""}`}
+      aria-hidden={introActive}
+    >
+      <nav className="floating-nav-inner" aria-label="Primary navigation">
         <Link href="/#home" className="wordmark" onClick={() => setOpen(false)}>
           <span className="wordmark-mark" lang="ja" aria-hidden="true">雨</span>
           <span>John Rain Nacion</span>
         </Link>
 
-        <div className="hidden items-center gap-1 md:flex">
+        <div className="desktop-nav">
           {links.map(({ label, href, sectionId }) => {
             const isActive =
               (pathname === "/about" && href === "/about") ||
@@ -67,7 +72,7 @@ export function Navbar() {
           <ThemeToggle />
         </div>
 
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="mobile-nav-controls">
           <ThemeToggle />
           <button
             type="button"
@@ -82,8 +87,8 @@ export function Navbar() {
       </nav>
 
       {open && (
-        <div className="border-t border-border bg-background px-5 py-4 md:hidden">
-          <div className="mx-auto flex max-w-6xl flex-col">
+        <div className="mobile-nav-menu">
+          <div className="flex flex-col">
             {links.map(({ label, href }) => (
               <Link
                 key={href}

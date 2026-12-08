@@ -42,16 +42,152 @@
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
+  padding-bottom: calc(88px + env(safe-area-inset-bottom));
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, sans-serif;
   transition: background-color 180ms ease, color 180ms ease;
+}
+body.intro-active {
+  overflow: hidden;
+}
+body:has(.home-intro) {
+  overflow: hidden;
+}
+body:has(.home-intro) main,
+body:has(.home-intro) .footer {
+  visibility: hidden;
+}
+body.intro-active main,
+body.intro-active .footer {
+  visibility: hidden;
 }
 a { color: inherit; text-decoration: none; }
 button, a { -webkit-tap-highlight-color: transparent; }
 button:focus-visible, a:focus-visible {
   outline: 3px solid rgba(79, 134, 255, 0.42);
   outline-offset: 3px;
+}
+
+.floating-navbar {
+  position: fixed;
+  z-index: 50;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  left: 50%;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  transform: translateX(-50%);
+  transition: opacity 220ms ease, transform 220ms ease, visibility 220ms ease;
+}
+.floating-navbar-hidden {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 12px);
+}
+.floating-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--background-elevated) 92%, transparent);
+  padding: 8px 10px;
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(18px);
+}
+.floating-navbar .wordmark {
+  flex: 0 0 auto;
+  padding-inline: 5px;
+  white-space: nowrap;
+}
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.mobile-nav-controls {
+  display: none;
+  align-items: center;
+  gap: 8px;
+}
+.mobile-nav-menu {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  width: min(320px, calc(100vw - 32px));
+  transform: translateX(-50%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--background-elevated);
+  padding: 8px;
+  box-shadow: var(--card-shadow);
+}
+
+.home-intro {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--background);
+  color: var(--foreground);
+  touch-action: none;
+  overscroll-behavior: contain;
+}
+.home-intro-content {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding-inline: 20px;
+}
+.home-intro-trigger {
+  display: grid;
+  min-height: 1em;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--primary);
+  cursor: pointer;
+  font-size: clamp(150px, 30vw, 320px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.07em;
+  animation: intro-mark-in 700ms cubic-bezier(0.2, 0.75, 0.3, 1) both;
+}
+.home-intro-trigger:focus-visible {
+  outline-offset: -12px;
+}
+.home-intro-name {
+  color: var(--foreground);
+  font-size: clamp(40px, 8vw, 88px);
+  font-weight: 760;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+  animation: intro-name-in 600ms cubic-bezier(0.2, 0.75, 0.3, 1) both;
+}
+.home-intro-hint {
+  position: absolute;
+  bottom: max(34px, calc(24px + env(safe-area-inset-bottom)));
+  left: 50%;
+  margin: 0;
+  transform: translateX(-50%);
+  color: var(--muted-foreground);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+}
+@keyframes intro-mark-in {
+  from { opacity: 0; transform: scale(0.84); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes intro-name-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .container-shell {
@@ -570,6 +706,17 @@ a.contact-item:hover { transform: translateX(3px); border-color: var(--primary);
   .workflow-item::before { display: none; }
   .about-grid { grid-template-columns: 1fr; gap: 20px; }
   .about-copy { border-left: 0; border-top: 1px solid var(--border); padding: 28px 0 0; }
+}
+
+@media (max-width: 767px) {
+  .floating-nav-inner {
+    width: min(440px, calc(100vw - 32px));
+    justify-content: space-between;
+    padding: 7px 9px;
+  }
+  .desktop-nav { display: none; }
+  .mobile-nav-controls { display: flex; }
+  .home-intro-name { white-space: normal; text-align: center; }
 }
 
 @media (max-width: 680px) {
