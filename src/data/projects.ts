@@ -13,6 +13,7 @@ export type Project = {
   githubUrl: string;
   accent: "blue" | "teal" | "sage";
   screenshot?: string;
+  screenshotAlt?: string;
 };
 
 export const projects: Project[] = [
@@ -49,6 +50,7 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/nacionWork/atten-hut",
     accent: "blue",
     screenshot: "/images/projects/dashboard.png",
+    screenshotAlt: "Atten-Hut student dashboard",
   },
   {
     slug: "fixroute",
@@ -83,6 +85,8 @@ export const projects: Project[] = [
     liveUrl: "https://fixroute-xi.vercel.app/",
     githubUrl: "https://github.com/nacionWork/fixroute",
     accent: "teal",
+    screenshot: "/images/projects/fixroute.png",
+    screenshotAlt: "FixRoute phone repair booking landing page",
   },
   {
     slug: "expirywatch",
@@ -117,5 +121,7 @@ export const projects: Project[] = [
     liveUrl: "https://expirywatch-delta.vercel.app/",
     githubUrl: "https://github.com/nacionWork/expirywatch",
     accent: "sage",
+    screenshot: "/images/projects/expirywatch.png",
+    screenshotAlt: "ExpiryWatch inventory management landing page",
   },
 ];

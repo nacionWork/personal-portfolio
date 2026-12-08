@@ -9,7 +9,7 @@ export function Footer() {
       <div className="container-shell footer-inner">
         <div>
           <Link href="/#home" className="wordmark">
-            <span className="wordmark-mark">J</span>
+            <span className="wordmark-mark" lang="ja" aria-hidden="true">雨</span>
             <span>John Rain Nacion</span>
           </Link>
           <p>Building practical software, one useful project at a time.</p>

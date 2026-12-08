@@ -45,7 +45,7 @@ export function Navbar() {
     <header className="sticky top-0 z-50 border-b border-border/80 bg-background/85 backdrop-blur-xl">
       <nav className="container-shell flex h-16 items-center justify-between" aria-label="Primary navigation">
         <Link href="/#home" className="wordmark" onClick={() => setOpen(false)}>
-          <span className="wordmark-mark">J</span>
+          <span className="wordmark-mark" lang="ja" aria-hidden="true">雨</span>
           <span>John Rain Nacion</span>
         </Link>
 

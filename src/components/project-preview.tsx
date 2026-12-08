@@ -7,7 +7,7 @@ export function ProjectPreview({ project }: { project: Project }) {
       <div className="project-preview project-preview-image">
         <Image
           src={project.screenshot}
-          alt={`${project.name} dashboard interface`}
+          alt={project.screenshotAlt ?? `${project.name} preview`}
           fill
           sizes="(max-width: 768px) 100vw, 50vw"
           className="object-cover object-top"
