@@ -158,10 +158,11 @@ export default function AboutPage() {
               <p className="eyebrow">What I value</p>
               <h2>Useful software, built with care.</h2>
               <p>
-                My portfolio brings together three applications: Atten-Hut!,
-                FixRoute, and ExpiryWatch. Each explores a different practical
-                problem, from academic organization to appointment scheduling and
-                inventory monitoring.
+                My portfolio brings together four applications: Atten-Hut!,
+                FixRoute, ExpiryWatch, and Kit Maker IRL. Each explores a
+                different practical problem, from academic organization and
+                repair scheduling to inventory monitoring and everyday
+                preparation.
               </p>
               <p>
                 I focus on clear user experiences, reliable application logic,
