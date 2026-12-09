@@ -1,8 +1,8 @@
 # John Rain Nacion — Developer Portfolio
 
 A responsive Next.js portfolio presenting John Rain Nacion as an aspiring Software
-Engineer and showcasing Atten-Hut!, FixRoute, and ExpiryWatch. The `/about` page
-contains contact and social links.
+Engineer and showcasing Atten-Hut!, FixRoute, ExpiryWatch, and Kit Maker IRL. The
+`/about` page contains contact and social links.
 
 ## Local development
 

@@ -503,6 +503,8 @@ button:focus-visible, a:focus-visible {
 .dark .project-preview-teal { background: #102725; }
 .project-preview-sage { background: #dde8d7; }
 .dark .project-preview-sage { background: #1a2819; }
+.project-preview-amber { background: #fef3c7; }
+.dark .project-preview-amber { background: #2b2825; }
 .project-preview-image { height: 230px; }
 .project-preview-image img { transition: transform 400ms ease; }
 .project-card:hover .project-preview-image img { transform: scale(1.025); }
@@ -534,6 +536,10 @@ button:focus-visible, a:focus-visible {
 .preview-logo { width: 20px; height: 20px; border-radius: 6px; background: #2563eb; margin-bottom: 5px; }
 .project-preview-teal .preview-logo { background: #0f766e; }
 .project-preview-sage .preview-logo { background: #5f7f52; }
+.project-preview-amber .preview-logo { background: #d97706; }
+.project-preview-amber .preview-nav.active { background: #fbbf24; }
+.project-preview-amber .preview-chart span { background: #d97706; }
+.dark .project-preview-amber .preview-chart span { background: #f59e0b; }
 .preview-nav { width: 26px; height: 5px; border-radius: 4px; background: #edf1f5; }
 .preview-nav.active { background: #aabcf1; }
 .preview-main { padding: 13px; }

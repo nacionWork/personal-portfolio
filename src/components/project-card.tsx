@@ -3,6 +3,13 @@ import Link from "next/link";
 import type { Project } from "@/data/projects";
 import { ProjectPreview } from "./project-preview";
 
+const projectNumbers: Record<Project["slug"], string> = {
+  "atten-hut": "01",
+  fixroute: "02",
+  expirywatch: "03",
+  "kit-maker-irl": "04",
+};
+
 export function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="project-card">
@@ -12,7 +19,7 @@ export function ProjectCard({ project }: { project: Project }) {
       <div className="project-card-body">
         <div className="project-card-meta">
           <p>{project.category}</p>
-          <span>{project.slug === "atten-hut" ? "01" : project.slug === "fixroute" ? "02" : "03"}</span>
+          <span>{projectNumbers[project.slug]}</span>
         </div>
         <h3>{project.name}</h3>
         <p className="project-description">{project.description}</p>
@@ -26,10 +33,12 @@ export function ProjectCard({ project }: { project: Project }) {
             View live
             <ArrowUpRight className="size-4" />
           </a>
-          <a className="text-link" href={project.githubUrl} target="_blank" rel="noreferrer">
-            <GitBranch className="size-4" />
-            Repository
-          </a>
+          {project.githubUrl ? (
+            <a className="text-link" href={project.githubUrl} target="_blank" rel="noreferrer">
+              <GitBranch className="size-4" />
+              Repository
+            </a>
+          ) : null}
           <Link className="text-link project-case-link" href={`/projects/${project.slug}`}>
             Case study
             <ArrowUpRight className="size-4" />

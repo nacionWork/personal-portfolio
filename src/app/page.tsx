@@ -31,7 +31,7 @@ export default function Home() {
             <SectionHeading
               eyebrow="Featured work"
               title="Projects built for real problems"
-              description="Three complete applications, from student productivity and mobile repair scheduling to inventory management."
+              description="Four complete applications spanning student productivity, repair scheduling, inventory management, and personal organization."
             />
             <div className="project-grid">
               {projects.map((project, index) => (

@@ -1,5 +1,5 @@
 export type Project = {
-  slug: "atten-hut" | "fixroute" | "expirywatch";
+  slug: "atten-hut" | "fixroute" | "expirywatch" | "kit-maker-irl";
   name: string;
   category: string;
   description: string;
@@ -10,8 +10,8 @@ export type Project = {
   approach: string;
   stack: string[];
   liveUrl: string;
-  githubUrl: string;
-  accent: "blue" | "teal" | "sage";
+  githubUrl?: string;
+  accent: "blue" | "teal" | "sage" | "amber";
   screenshot?: string;
   screenshotAlt?: string;
 };
@@ -123,5 +123,39 @@ export const projects: Project[] = [
     accent: "sage",
     screenshot: "/images/projects/expirywatch.png",
     screenshotAlt: "ExpiryWatch inventory management landing page",
+  },
+  {
+    slug: "kit-maker-irl",
+    name: "Kit Maker IRL",
+    category: "Personal Organization / Productivity",
+    description:
+      "A personal planning workspace for organizing belongings into activity-ready kits, outfits, and reusable bundles.",
+    summary:
+      "Kit Maker IRL helps people prepare for daily activities by organizing inventory into reusable kits and assigning them to calendar events.",
+    problem:
+      "Preparing for activities often means repeatedly checking scattered lists for clothing, everyday essentials, and activity-specific gear.",
+    users:
+      "Schedule-oriented people, students, professionals, travelers, and organization enthusiasts.",
+    features: [
+      "Personal inventory with categories, search, and status tracking",
+      "Reusable kits, item collections, and preparation checklists",
+      "Pouches and bundles built from existing inventory",
+      "Visual outfit builder using clothing and footwear",
+      "Calendar activities with assigned kits and reminders",
+      "Daily checklist and inventory overview dashboard",
+    ],
+    approach:
+      "Built with normalized Supabase relationships and row-level security. Inventory records are reused across kits and bundles, while Zod-validated server actions handle changes.",
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Supabase",
+      "Postgres",
+      "Zod",
+      "Vitest",
+    ],
+    liveUrl: "https://kit-maker-irl.vercel.app/",
+    accent: "amber",
   },
 ];

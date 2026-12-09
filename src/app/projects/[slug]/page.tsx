@@ -58,10 +58,12 @@ export default async function ProjectPage({
                 Live application
                 <ArrowUpRight className="size-4" />
               </a>
-              <a className="button button-secondary" href={project.githubUrl} target="_blank" rel="noreferrer">
-                <GitBranch className="size-4" />
-                Repository
-              </a>
+              {project.githubUrl ? (
+                <a className="button button-secondary" href={project.githubUrl} target="_blank" rel="noreferrer">
+                  <GitBranch className="size-4" />
+                  Repository
+                </a>
+              ) : null}
             </div>
           </header>
         </Reveal>
