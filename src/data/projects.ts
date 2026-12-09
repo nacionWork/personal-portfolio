@@ -157,5 +157,7 @@ export const projects: Project[] = [
     ],
     liveUrl: "https://kit-maker-irl.vercel.app/",
     accent: "amber",
+    screenshot: "/images/projects/kit-maker-irl.png",
+    screenshotAlt: "Kit Maker IRL sign-in page",
   },
 ];
